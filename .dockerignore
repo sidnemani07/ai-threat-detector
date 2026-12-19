@@ -1,0 +1,9 @@
+.venv
+.git
+data/raw
+data/processed
+notebooks
+reports
+tests
+__pycache__
+*.pyc
