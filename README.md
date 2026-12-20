@@ -73,12 +73,6 @@ Invalid input is rejected with a `422` error:
 
 The suite has 9 tests covering a valid request, tolerated missing values, unknown features, non-numeric values, too few features, a malformed body, agreement with dataset labels on the sample flows, and response time. In-process latency measured with FastAPI's test client was a median of 9.2 ms and a 95th percentile of 10.0 ms. This excludes network overhead.
 
-<!-- Optional: uncomment if you took this screenshot.
-### Docker
-
-![Container running](docs/images/docker_running.png)
--->
-
 ## API
 
 | Method | Endpoint | Purpose |
