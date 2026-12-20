@@ -73,12 +73,6 @@ Invalid input is rejected with a `422` error:
 
 The suite has 9 tests covering a valid request, tolerated missing values, unknown features, non-numeric values, too few features, a malformed body, agreement with dataset labels on the sample flows, and response time. In-process latency measured with FastAPI's test client was a median of 9.2 ms and a 95th percentile of 10.0 ms. This excludes network overhead.
 
-<!-- Optional: uncomment if you took this screenshot.
-### Docker
-
-![Container running](docs/images/docker_running.png)
--->
-
 ## API
 
 | Method | Endpoint | Purpose |
@@ -152,8 +146,9 @@ docker run --rm -p 8000:8000 threat-detector
 
 The API is then available at http://127.0.0.1:8000/docs. A `docker-compose.yml` runs the API and dashboard together with `docker compose up --build`.
 
-<!-- TODO: if you deployed to Azure, add one line here, for example:
-The container was also deployed to Azure Container Apps for a demonstration using only sample data. -->
+### Hosted demo (Railway)
+
+Railway builds the same image but runs `start.sh` (set in `railway.json`). It starts the API privately on 127.0.0.1:8000 and the dashboard publicly on Railway's `$PORT`, so one service serves the whole app. GitHub Actions runs the tests on every push, and Railway deploys only commits that pass.
 
 ## Limitations
 
@@ -183,6 +178,8 @@ ai-threat-detector/
 │   └── make_samples.py       Builds the sample file
 ├── tests/test_api.py         Automated API tests
 ├── Dockerfile
+├── railway.json              Railway settings (start command, health check)
+├── start.sh                  Runs API + dashboard in one container on Railway
 ├── docker-compose.yml
 ├── requirements.txt
 └── requirements-app.txt      Minimal dependencies for the container
